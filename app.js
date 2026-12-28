@@ -5,17 +5,15 @@ const EMAIL = 'yanis.ikhe@gmail.com';
 const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt) n.textContent = txt; if (cls) n.className = cls; return n; };
 
 /* ---------- Contenu ---------- */
-// [catégorie, [[titre, détail, métier facultatif]]]
+// [catégorie, [[titre, détail]]]
 const TACHES = [
   ['Téléphone et rendez-vous', [
-    ['Répondre aux appels, 24 h/24 et 7 j/7', 'Quand vous avez les mains prises, le dimanche et en août.'],
+    ['Répondre aux appels, 24 h/24 et 7 j/7', 'Quand vous êtes occupé, le dimanche et en août.'],
     ['Fixer, déplacer et confirmer les rendez-vous', 'Directement dans l’agenda que vous utilisez déjà.'],
     ['Trier les urgences', 'Vous fixez les critères, mAIte vous transfère l’appel.'],
-    ['Prévenir le client d’un retard', 'Vous le signalez, il reçoit un message.', 'batiment'],
-    ['Réclamer les pièces avant le rendez-vous', 'Le client arrive avec un dossier complet.', 'cabinet']]],
+    ['Prévenir le client d’un retard', 'Vous le signalez, il reçoit un message.']]],
   ['Devis et factures', [
-    ['Mettre au propre un devis dicté', 'Vous parlez en sortant de la visite, vous validez le soir.', 'batiment'],
-    ['Préparer conventions et lettres de mission', 'À partir de vos modèles, prêtes à relire.', 'cabinet'],
+    ['Mettre au propre un devis dicté', 'Vous parlez en sortant du rendez-vous, vous validez le soir.'],
     ['Relancer les devis sans réponse', 'Avec votre ton, aux dates que vous fixez.'],
     ['Relancer les factures impayées', 'D’abord poliment, puis plus fermement. Vous validez.'],
     ['Passer à la facture électronique', 'Les petites entreprises devront en émettre à partir du 1er septembre 2027.']]],
@@ -26,40 +24,27 @@ const TACHES = [
     ['Suivre ce qui doit rentrer', 'Un message le lundi : payé, attendu, en retard.']]],
   ['Administratif', [
     ['Trier la boîte mail', 'Les réponses courantes sont rédigées, vous relisez et envoyez.'],
-    ['Assembler les dossiers d’appel d’offres', 'Attestations, références et mémoire technique réunis au même endroit.', 'batiment'],
-    ['Mettre en forme les comptes rendus', 'Vous dictez, il rédige selon votre trame.', 'cabinet'],
-    ['Surveiller les dates d’expiration', 'Décennale, RGE, Qualibat, contrats.', 'batiment'],
-    ['Surveiller les dates d’expiration', 'Assurance professionnelle, abonnements, baux.', 'cabinet']]],
+    ['Mettre en forme les comptes rendus', 'Vous dictez, il rédige selon votre trame.'],
+    ['Préparer contrats et lettres de mission', 'À partir de vos modèles, prêts à relire.'],
+    ['Réclamer les pièces manquantes', 'Le client arrive avec un dossier complet.'],
+    ['Assembler les dossiers d’appel d’offres', 'Attestations, références et mémoire réunis au même endroit.'],
+    ['Surveiller les dates d’expiration', 'Assurances, certifications, contrats, baux.']]],
   ['Clients', [
-    ['Demander un avis Google', 'Au bon moment, une fois le chantier réglé.', 'batiment'],
-    ['Répondre aux questions sur votre site', 'Horaires, accès, tarifs, documents à apporter.', 'cabinet'],
+    ['Demander un avis Google', 'Au bon moment, une fois la prestation réglée.'],
+    ['Répondre aux questions sur votre site', 'Horaires, accès, tarifs, documents à prévoir.'],
     ['Tenir les fiches clients à jour', 'Chaque appel et chaque échange au bon nom.']]]
 ];
-const APPELS = {
-  batiment: {
-    t: '22 h 05, un chauffe-eau fuit', s: 'Votre journée est finie. Le client a besoin d’une réponse maintenant.',
-    d: [['m', 'Bonsoir, Plomberie Morel. Je suis mAIte, l’assistant IA de l’entreprise. Je vous écoute.'],
-      ['c', 'Bonsoir. Mon chauffe-eau fuit, il y a de l’eau partout.'],
-      ['m', 'D’accord. Vous avez pu couper l’arrivée d’eau ?'],
-      ['c', 'Oui, c’est fait. Ça goutte encore un peu.'],
-      ['m', 'M. Morel peut passer demain à 8 h. Si ça repart cette nuit, rappelez et je vous le passe.'],
-      ['c', 'Demain 8 h, ça me va.'],
-      ['m', 'C’est noté. Vous recevez un SMS avec l’heure et le nom.']],
-    m: 'Ce que vous trouvez à 7 h', r: [['Dans l’agenda', '8 h, M. Kaci, avec l’adresse et le code de l’immeuble.'], ['Dans vos messages', 'Un résumé de l’appel en trois lignes.'], ['Chez le client', 'Un SMS de confirmation, et personne d’autre à appeler.']]
-  },
-  cabinet: {
-    t: '12 h 40, une lettre recommandée', s: 'Le cabinet est fermé pour le déjeuner. L’appel est pris quand même.',
-    d: [['m', 'Bonjour, cabinet Ollivier. Je suis mAIte, l’assistant IA du cabinet. Je vous écoute.'],
-      ['c', 'Bonjour, j’ai reçu un recommandé de mon ancien employeur, je voudrais voir maître Ollivier.'],
-      ['m', 'Est-ce que le courrier indique une date limite ?'],
-      ['c', 'Oui, le 14. Vous pensez que c’est grave ?'],
-      ['m', 'Je ne donne pas de conseil juridique, maître Ollivier vous répondra. Il reste une place jeudi à 11 h, avant le 14.'],
-      ['c', 'Jeudi 11 h, très bien.'],
-      ['m', 'C’est noté. Je vous envoie un email pour que vous puissiez joindre le courrier.']],
-    m: 'Ce que vous trouvez à 14 h', r: [['Dans l’agenda', 'Jeudi 11 h, première consultation, avec la date limite du 14.'], ['Dans vos messages', 'Un résumé de l’appel en trois lignes.'], ['Avant le rendez-vous', 'La copie du courrier, demandée et relancée si besoin.']]
-  }
+const APPEL = {
+  t: '22 h 05, un chauffe-eau fuit', s: 'Votre journée est finie. Le client a besoin d’une réponse maintenant.',
+  d: [['m', 'Bonsoir, Plomberie Morel. Je suis mAIte, l’assistant IA de l’entreprise. Je vous écoute.'],
+    ['c', 'Bonsoir. Mon chauffe-eau fuit, il y a de l’eau partout.'],
+    ['m', 'D’accord. Vous avez pu couper l’arrivée d’eau ?'],
+    ['c', 'Oui, c’est fait. Ça goutte encore un peu.'],
+    ['m', 'M. Morel peut passer demain à 8 h. Si ça repart cette nuit, rappelez et je vous le passe.'],
+    ['c', 'Demain 8 h, ça me va.'],
+    ['m', 'C’est noté. Vous recevez un SMS avec l’heure et le nom.']],
+  m: 'Ce que vous trouvez à 7 h', r: [['Dans l’agenda', '8 h, M. Kaci, avec l’adresse et le code de l’immeuble.'], ['Dans vos messages', 'Un résumé de l’appel en trois lignes.'], ['Chez le client', 'Un SMS de confirmation, et personne d’autre à appeler.']]
 };
-
 
 /* Espaces insécables : « 17 h 30 », « m² », ponctuation double */
 const insec = t => t.replace(/(\d) (?=h\b|j\/|m²|jours|minutes|\d)/g, '$1\u00a0').replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0').replace(/ (?=[?:;!])/g, '\u00a0');
@@ -70,18 +55,17 @@ function insecables(racine) {
 
 const RESUMES = ['24 h/24 et 7 j/7', 'Du devis à la relance', 'Le dossier prêt pour l’expert-comptable', 'La paperasse triée', 'Des clients tenus au courant'];
 // Agenda : [jour 0-4, début, durée en heures, titre, détail]. Les lignes posées par mAIte ont en plus [quand, demande].
-const SEMAINES = {
-  batiment: {
-    deja: [[0, 8, 4, 'Chantier Bonnet', '8 h à 12 h'], [1, 11, 5, 'Chantier Bonnet', '11 h à 16 h'], [2, 9, 2, 'Rendez-vous banque', '9 h'], [3, 14, 2, 'Devis Lopes', '14 h'], [4, 8, 4, 'Chantier Marchand', '8 h à 12 h']],
-    mate: [[0, 15, 2, 'Mme Ferrand', '15 h, visite', 'Dimanche, 18 h 40', 'Mme Ferrand veut refaire sa salle de bain'], [2, 14, 2, 'M. Renaud', '14 h, déplacé', 'Lundi, 7 h 10', 'M. Renaud ne peut plus venir ce matin'], [1, 8, 2, 'M. Kaci', '8 h, chauffe-eau', 'Lundi, 22 h 05', 'M. Kaci a une fuite sur son chauffe-eau'], [3, 11, 2, 'Mme Haddad', '11 h, visite', 'Mardi, 12 h 40', 'Mme Haddad demande un devis de peinture'], [4, 16, 1.6, 'Relances', '16 h, à valider', 'Mercredi, 3 h 20', 'Trois factures ont dépassé l’échéance']]
-  },
-  cabinet: {
-    deja: [[0, 9, 3, 'Dossier Marchand', '9 h à 12 h'], [1, 11, 5, 'Dossier Bonnet', '11 h à 16 h'], [2, 9, 2, 'Formation', '9 h'], [3, 14, 2, 'Réunion d’équipe', '14 h'], [4, 8, 4, 'Dossier Marchand', '8 h à 12 h']],
-    mate: [[0, 15, 2, 'Mme Ferrand', '15 h, premier RDV', 'Dimanche, 18 h 40', 'Mme Ferrand cherche un premier rendez-vous'], [2, 14, 2, 'M. Renaud', '14 h, déplacé', 'Lundi, 7 h 40', 'M. Renaud ne peut plus venir ce matin'], [1, 8, 2, 'Mme Haddad', '8 h, à rappeler', 'Lundi, 22 h 10', 'Mme Haddad s’inquiète d’un courrier reçu ce soir'], [3, 11, 2, 'M. Lopes', '11 h, premier RDV', 'Mardi, 12 h 40', 'M. Lopes a reçu une lettre recommandée'], [4, 16, 1.6, 'Point TVA', '16 h, à valider', 'Mercredi, 3 h 20', 'L’échéance de TVA approche']]
-  }
+const SEMAINE = {
+  deja: [[0, 8, 4, 'Chez M. Bonnet', '8 h à 12 h'], [1, 11, 5, 'Chez M. Bonnet', '11 h à 16 h'], [2, 9, 2, 'Rendez-vous banque', '9 h'], [3, 14, 2, 'Réunion d’équipe', '14 h'], [4, 8, 4, 'Chez Mme Marchand', '8 h à 12 h']],
+  mate: [
+    [0, 15, 2, 'Mme Ferrand', '15 h, premier RDV', 'Dimanche, 18 h 40', 'Mme Ferrand souhaite un premier rendez-vous'],
+    [2, 14, 2, 'M. Renaud', '14 h, déplacé', 'Lundi, 7 h 10', 'M. Renaud ne peut plus venir ce matin'],
+    [1, 8, 2, 'M. Kaci', '8 h, urgence', 'Lundi, 22 h 05', 'M. Kaci a une urgence, il faut passer demain'],
+    [3, 11, 2, 'Mme Haddad', '11 h, devis', 'Mardi, 12 h 40', 'Mme Haddad demande un devis'],
+    [4, 16, 1.6, 'Relances', '16 h, à valider', 'Mercredi, 3 h 20', 'Trois factures ont dépassé l’échéance']]
 };
 
-const etat = { metier: 'batiment', coches: new Set(), ouvert: 0 };
+const etat = { ouvert: 0 };
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 const DOUX = 'cubic-bezier(.22,.8,.24,1)';
 
@@ -96,7 +80,7 @@ if (!calme) {
 let tourAgenda = 0;
 function dire(b, t) { $('fQui').textContent = insec(b); $('fQuoi').textContent = insec(t); }
 function agenda() {
-  const s = SEMAINES[etat.metier], g = $('gr'), jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+  const s = SEMAINE, g = $('gr'), jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
   const h = el('div', '', 'h');
   [8, 10, 12, 14, 16].forEach(x => { const i = el('span', insec(x + ' h')); i.style.top = (x - 8) * 40 + 'px'; h.append(i); });
   const cols = jours.map((_, i) => el('div', '', i > 2 ? 'x' : ''));
@@ -107,7 +91,7 @@ function agenda() {
 }
 function bilan() { $('arrivee').classList.remove('sonne'); dire('Semaine à jour.', 'Tout a été traité sans vous interrompre.'); }
 async function jouerAgenda() {
-  const moi = ++tourAgenda, s = SEMAINES[etat.metier], fini = () => moi !== tourAgenda;
+  const moi = ++tourAgenda, s = SEMAINE, fini = () => moi !== tourAgenda;
   if (calme) return bilan();
   const visibles = s.mate.map((r, i) => [r, s.blocs[i]]).filter(([, e]) => e.offsetParent);
   visibles.forEach(([, e]) => { e.getAnimations().forEach(a => a.cancel()); e.classList.add('attend'); });
@@ -151,9 +135,9 @@ function services() {
     const c = el('div', '', 'pli'), b = el('button'), v = el('div', '', 'volet'), d = el('div'), g = el('div', '', 'taches');
     b.type = 'button'; const x = el('span', '', 'croix'); x.ariaHidden = 'true';
     b.append(el('strong', nom), el('span', RESUMES[k]), x);
-    liste.filter(t => !t[2] || t[2] === etat.metier).forEach(([titre, detail]) => {
+    liste.forEach(([titre, detail]) => {
       const l = el('label', '', 't'), i = el('input'), s = el('span');
-      i.type = 'checkbox'; i.value = titre; i.checked = etat.coches.has(titre);
+      i.type = 'checkbox'; i.value = titre;
       s.append(el('b', titre), el('small', detail)); l.append(i);
       l.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8"/></svg>'); l.append(s); g.append(l);
     });
@@ -170,13 +154,13 @@ function compter() {
   const la = n > 0 && !contactVu; $('barre').classList.toggle('la', la); $('barre').inert = !la;
   $('recap').hidden = !n; $('recap').textContent = 'À déléguer : ' + v.join(', ') + '.';
 }
-$('cats').addEventListener('change', e => { etat.coches[e.target.checked ? 'add' : 'delete'](e.target.value); compter(); });
+$('cats').addEventListener('change', compter);
 
 /* ---------- L'appel, réplique par réplique ---------- */
-let tourAppel = 0, appelVu = false;
+let tourAppel = 0;
 $('barres').replaceChildren(...Array.from({ length: 64 }, (_, i) => { const b = el('i'); b.style.height = 18 + 78 * Math.abs(Math.sin(i * .9) * Math.cos(i * .37 + 1)) + '%'; b.className = 'lu'; return b; }));
 function appel() {
-  const a = APPELS[etat.metier];
+  const a = APPEL;
   tourAppel++;
   $('aT').textContent = a.t; $('aS').textContent = a.s; $('aM').textContent = a.m;
   $('aD').replaceChildren(...a.d.map(([q, txt]) => { const l = el('li', '', q); l.append(el('b', q === 'm' ? 'mAIte' : 'Au téléphone'), el('span', txt)); return l; }));
@@ -200,18 +184,12 @@ async function jouerAppel() {
 }
 $('reecouter').addEventListener('click', jouerAppel);
 
-/* ---------- Métier : ?pour=cabinet ouvre directement la bonne version ---------- */
-function metier(m) {
-  etat.metier = m; document.querySelector(`[name=metier][value=${m}]`).checked = true;
-  tourAgenda++; agenda(); services(); appel(); insecables(document.body);
-}
-document.querySelectorAll('[name=metier]').forEach(r => r.addEventListener('change', () => { metier(r.value); jouerAgenda(); if (appelVu) jouerAppel(); }));
-metier(new URLSearchParams(location.search).get('pour') === 'cabinet' ? 'cabinet' : 'batiment');
+agenda(); services(); appel(); insecables(document.body);
 
 /* ---------- Défilement ---------- */
 const vu = (n, f, seuil) => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); f(); } }, { threshold: seuil }); o.observe(n); };
-vu($('ag'), () => { jouerAgenda(); }, .3);
-vu($('aD'), () => { appelVu = true; jouerAppel(); }, .25);
+vu($('ag'), jouerAgenda, .3);
+vu($('aD'), jouerAppel, .25);
 new IntersectionObserver(es => { contactVu = es[0].isIntersecting; compter(); }, { rootMargin: '0px 0px -15% 0px' }).observe($('contact'));
 if (!calme) document.querySelectorAll('[data-r]').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('cache'); vu(n, () => n.classList.remove('cache'), 0); } });
 let prevu = false;
