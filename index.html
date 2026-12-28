@@ -3,199 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mAIte décroche, classe et relance pour les petites entreprises</title>
-<meta name="description" content="Un assistant IA qui répond au téléphone jour et nuit, pose les rendez-vous et prépare devis, factures et papiers. Pour le bâtiment et les cabinets.">
-<meta name="theme-color" content="#f8b4c4">
+<title>mAIte, l’assistant IA des petites entreprises</title>
+<meta name="description" content="Un assistant IA qui répond au téléphone jour et nuit, remplit votre agenda et prépare devis, factures et papiers. Pour le bâtiment et les cabinets.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://yanssou.github.io/maite/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://yanssou.github.io/maite/">
-<meta property="og:title" content="Vous travaillez. mAIte décroche.">
+<meta property="og:title" content="mAIte : vos rendez-vous se prennent sans vous interrompre">
 <meta property="og:description" content="Appels, rendez-vous, devis, factures et papiers : un assistant IA installé et réglé pour votre entreprise.">
-<meta property="og:image" content="https://yanssou.github.io/maite/og.png">
+<meta property="og:image" content="https://yanssou.github.io/maite/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=dela-gothic-one:400|hanken-grotesk:400,500,700|caveat:600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+<noscript><style>.volet{grid-template-rows:1fr!important}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#taches">Aller au contenu</a>
+<a class="skip" href="#services">Aller au contenu</a>
+<header id="tete"><div class="w">
+  <a class="logo" href="#haut" aria-label="mAIte, accueil">m<b>AI</b>te</a>
+  <nav aria-label="Navigation principale"><a href="#services">Services</a><a href="#appel">Un appel</a><a href="#methode">Méthode</a><a href="#questions">Questions</a></nav>
+  <a class="btn petit-btn" href="#contact">Réserver 20 minutes</a>
+</div></header>
 
-<div class="hero" id="haut">
-  <header class="top wrap">
-    <a class="logo" href="#haut" aria-label="mAIte, accueil">m<b>AI</b>te</a>
-    <nav aria-label="Navigation principale">
-      <a href="#taches">Ce qu’il fait</a>
-      <a href="#appel">Un appel</a>
-      <a href="#questions">Questions</a>
-    </nav>
-    <a class="btn small" href="#contact">Réserver 20 minutes</a>
-  </header>
-
-  <main class="hero-grid wrap">
-    <div class="pitch">
-      <fieldset class="metier">
-        <legend>Je travaille</legend>
-        <label><input type="radio" name="metier" value="batiment" checked><span>dans le bâtiment</span></label>
-        <label><input type="radio" name="metier" value="cabinet"><span>en cabinet</span></label>
-      </fieldset>
-      <h1><span id="h1a">Vous êtes sur un toit.</span> mAIte décroche.</h1>
-      <p class="lead">Un assistant IA qui répond au téléphone jour et nuit, pose les rendez-vous dans votre agenda et prépare vos devis, factures et papiers. Je l’installe et je le règle pour votre entreprise.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Réserver 20 minutes</a>
-        <span>Premier échange gratuit</span>
+<main id="haut">
+  <div class="w hero">
+    <h1 id="h1">Vos rendez-vous se prennent sans vous interrompre.</h1>
+    <div class="bas">
+      <p>mAIte est un assistant IA qui répond au téléphone jour et nuit, remplit votre agenda et prépare vos devis, factures et papiers. Je l’installe et je le règle pour votre entreprise.</p>
+      <div class="cta"><span>Premier échange gratuit</span><a class="btn" href="#contact">Réserver 20 minutes</a></div>
+    </div>
+  </div>
+  <div class="bande"><div class="w">
+    <div class="ag" id="ag">
+      <div class="ag-h">
+        <strong>Votre semaine</strong>
+        <fieldset class="metier"><legend class="vh">Voir l’exemple pour</legend>
+          <label><input type="radio" name="metier" value="batiment" checked><span>Bâtiment</span></label>
+          <label><input type="radio" name="metier" value="cabinet"><span>Cabinet</span></label>
+          <i aria-hidden="true"></i>
+        </fieldset>
       </div>
-    </div>
-
-    <div class="stage">
-      <p class="hint" id="hint">Composez une heure<br>sur le cadran
-        <svg viewBox="0 0 70 50" aria-hidden="true"><path d="M4 6C10 34 34 42 62 36M50 26l13 10-14 9"/></svg>
-      </p>
-      <svg class="mate" viewBox="0 -46 560 706" role="group" aria-label="mAIte, un téléphone rouge à cadran. Chaque trou du cadran est une heure de la journée.">
-        <defs>
-          <clipPath id="cb"><path d="M118 190Q122 160 155 160H405Q438 160 442 190L512 560Q520 612 470 612H90Q40 612 48 560Z"/></clipPath>
-          <clipPath id="ch"><path id="hs" d="M40 170C22 170 16 150 20 124C28 72 70 46 130 44H430C490 46 532 72 540 124C544 150 538 170 520 170H432C414 170 410 152 404 137Q397 118 376 118H184Q163 118 156 137C150 152 146 170 128 170Z"/></clipPath>
-        </defs>
-        <ellipse class="ombre" cx="290" cy="640" rx="240" ry="13"/>
-        <path class="cord-b" id="cordB"/><path class="cord-a" id="cordA"/>
-        <g id="corps">
-          <rect x="104" y="598" width="74" height="40" rx="14" fill="#1b2a8c"/><rect x="382" y="598" width="74" height="40" rx="14" fill="#1b2a8c"/>
-          <g clip-path="url(#cb)">
-            <path d="M0 140H560V640H0Z" fill="#ee3d1f"/>
-            <path d="M392 140H560V640H440Q470 400 392 140Z" fill="#cc2a10"/>
-            <path d="M0 576H560V640H0Z" fill="#b8220a" opacity=".55"/>
-            <path d="M124 186L56 556" stroke="#ff8a6d" stroke-width="12" stroke-linecap="round"/>
-            <path d="M100 160H460V184H100Z" fill="#a81d08" opacity=".6"/>
-          </g>
-          <rect x="192" y="106" width="44" height="60" rx="8" fill="#a81d08"/><rect x="324" y="106" width="44" height="60" rx="8" fill="#a81d08"/>
-          <g id="combine">
-            <g clip-path="url(#ch)">
-              <path d="M0 30H560V180H0Z" fill="#ee3d1f"/>
-              <path d="M0 146H560V180H0ZM470 40H560V180H500Q520 100 470 40Z" fill="#cc2a10"/>
-              <path d="M44 108Q58 66 132 62H420" stroke="#ff8a6d" stroke-width="10" fill="none" stroke-linecap="round"/>
-            </g>
-            <g class="pour-batiment">
-              <path d="M176 48C176-24 230-40 280-40S384-24 384 48Z" fill="#ffd52e"/>
-              <path d="M322-34C362-22 384 2 384 48H336C338 14 334-12 322-34Z" fill="#eab308"/>
-              <path d="M262-44H298V48H262Z" fill="#ffe680"/>
-              <rect x="156" y="40" width="248" height="18" rx="9" fill="#ffd52e"/><path d="M340 40H395a9 9 0 0 1 0 18H340Z" fill="#eab308"/>
-            </g>
-            <g class="pour-cabinet" transform="rotate(-24 420 40)">
-              <rect x="330" y="26" width="150" height="20" fill="#ffd52e"/><rect x="330" y="38" width="150" height="8" fill="#eab308"/>
-              <path d="M330 26L298 36L330 46Z" fill="#fff"/><path d="M308 33L298 36L308 39Z" fill="#1b2a8c"/><rect x="480" y="26" width="22" height="20" rx="4" fill="#f8b4c4"/>
-            </g>
-          </g>
-          <circle cx="286" cy="399" r="186" fill="#a81d08" opacity=".6"/>
-          <circle cx="280" cy="392" r="184" fill="#8f1806"/>
-          <g id="plaque"></g>
-          <g id="roue"><path id="rouePath" fill="#fff" fill-rule="evenodd"/><path id="roueBord" fill="none" stroke="#f3c9d2" stroke-width="5"/></g>
-          <path d="M385 560L352 506" stroke="#1b2a8c" stroke-width="15" stroke-linecap="round"/><path d="M382 553L354 508" stroke="#8d9aec" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="280" cy="392" r="85" fill="#ffd52e"/><path d="M280 477A85 85 0 0 0 340 332A98 98 0 0 1 280 477Z" fill="#eab308"/>
-          <g id="visage" fill="#1b2a8c">
-            <g id="yeux"><ellipse class="oeil" cx="252" cy="378" rx="11" ry="17"/><ellipse class="oeil" cx="308" cy="378" rx="11" ry="17"/><circle cx="256" cy="371" r="4" fill="#fff"/><circle cx="312" cy="371" r="4" fill="#fff"/></g>
-            <path id="bouche" d="M250 416Q280 446 310 416" fill="none" stroke="#1b2a8c" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="229" cy="410" r="9" fill="#ee3d1f" opacity=".55"/><circle cx="331" cy="410" r="9" fill="#ee3d1f" opacity=".55"/>
-            <g class="pour-cabinet" fill="none" stroke="#1b2a8c" stroke-width="5"><circle cx="252" cy="378" r="25"/><circle cx="308" cy="378" r="25"/><path d="M277 375Q280 371 283 375M227 374L204 366M333 374L356 366"/></g>
-          </g>
-          <g id="touches"></g>
-        </g>
-        <g fill="none" stroke-linecap="round"><path d="M58 500C10 530 14 600 78 622" stroke="#cc2a10" stroke-width="24"/><path d="M502 500C550 530 546 600 482 622" stroke="#b8220a" stroke-width="24"/></g>
-      </svg>
-      <div class="slip" id="slip" aria-live="polite">
-        <i class="main g"></i><i class="main d"></i>
-        <div class="slip-h"><strong>En votre absence</strong><em id="sH"></em></div>
-        <dl>
-          <div><dt>De</dt><dd id="sD"></dd></div>
-          <div><dt>Objet</dt><dd id="sO"></dd></div>
-          <div class="fait"><dt>mAIte</dt><dd id="sF"></dd></div>
-        </dl>
+      <div class="flux">
+        <div class="arrivee" id="arrivee"><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p><b id="fQui"></b> <span id="fQuoi"></span></p></div>
+        <button class="lien" id="rejouer" type="button">Revoir</button>
       </div>
-      <p class="note">Exemples fictifs. Vous choisissez ce que mAIte a le droit de faire seul.</p>
+      <div class="gr" id="gr"></div>
     </div>
-  </main>
-</div>
+    <p class="pied"><i></i>Posé par mAIte. Semaine fictive, pour montrer le principe.</p>
+  </div></div>
+</main>
 
-<section class="taches" id="taches">
-  <div class="wrap">
-    <div class="tete">
-      <h2>Cochez ce que vous ne voulez plus faire.</h2>
-      <p>Tout ne s’automatise pas chez tout le monde. Votre liste me dit par où commencer, et elle part avec votre demande.</p>
-    </div>
-    <form class="bon" id="bon">
-      <div class="bon-h"><strong>Bon de délégation</strong><span>à remettre à mAIte</span></div>
-      <div class="cats" id="cats"></div>
-      <div class="bon-f">
-        <p id="compte" aria-live="polite">Rien de coché pour l’instant.</p>
-        <a class="btn" href="#contact">Joindre ma liste à ma demande</a>
-      </div>
-    </form>
+<section id="services"><div class="w">
+  <div class="duo"><h2 data-r>Ce que mAIte prend en charge</h2><p data-r>Ouvrez un sujet et cochez ce que vous aimeriez déléguer. Votre liste partira avec votre demande.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="pale" id="appel"><div class="w appel-g">
+  <div>
+    <h2 id="aT" data-r></h2><p class="sous" id="aS" data-r></p>
+    <div class="lecteur"><span class="barres" id="barres" aria-hidden="true"></span><button class="lien" id="reecouter" type="button">Revoir l’appel</button></div>
+    <ol class="dial" id="aD"></ol>
   </div>
-</section>
+  <aside><h3 id="aM"></h3><ul id="aR"></ul><p class="note">Appel fictif, écrit pour montrer le déroulé.</p></aside>
+</div></section>
 
-<section class="appel" id="appel">
-  <div class="wrap appel-g">
-    <div>
-      <h2 id="aT"></h2>
-      <p class="sous" id="aS"></p>
-      <ol class="dial" id="aD"></ol>
-    </div>
-    <aside>
-      <h3 id="aM"></h3>
-      <ul id="aR"></ul>
-      <p class="note">Appel fictif, écrit pour montrer le déroulé.</p>
-    </aside>
+<section id="methode"><div class="w">
+  <h2 data-r>On commence par une seule tâche</h2>
+  <ol class="et" id="et">
+    <li><h3>On se parle 20 minutes</h3><p>Vous me décrivez vos journées et ce qui vous prend du temps. Si mAIte n’a rien à vous apporter, je vous le dis.</p></li>
+    <li><h3>Je branche la première</h3><p>Souvent le téléphone. Je le relie à votre agenda, on écrit ensemble ses réponses et on le teste avant de l’ouvrir à vos clients.</p></li>
+    <li><h3>On ajoute la suite</h3><p>Quand la première tourne et que vous lui faites confiance, on passe aux devis, aux relances ou aux papiers, à votre rythme.</p></li>
+  </ol>
+</div></section>
+
+<section class="pale" id="questions"><div class="w faq-g">
+  <h2 data-r>Questions fréquentes</h2>
+  <div id="faq">
+    <div class="pli"><button type="button" aria-expanded="false"><b>Mes clients sauront qu’ils parlent à une IA ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>Oui, mAIte le dit dès sa première phrase. La loi européenne l’impose depuis août 2026, et c’est aussi une question de confiance avec vos clients.</p></div></div>
+    <div class="pli"><button type="button" aria-expanded="false"><b>Et s’il ne sait pas répondre ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>Il prend le message et vous le transmet, ou il vous passe l’appel si c’est urgent. C’est vous qui définissez ce qui est urgent, et à quelles heures on peut vous déranger.</p></div></div>
+    <div class="pli"><button type="button" aria-expanded="false"><b>Est-ce que ça remplace mon expert-comptable ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>Non. mAIte rassemble les pièces, les classe et signale celles qui manquent. Les comptes, les déclarations et le conseil fiscal restent chez votre expert-comptable, qui reçoit un dossier déjà trié.</p></div></div>
+    <div class="pli"><button type="button" aria-expanded="false"><b>Où vont les données de mes clients ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>Avant l’installation, on liste par écrit les outils utilisés, les informations auxquelles ils ont accès et l’endroit où elles sont stockées. Si vous êtes tenu au secret professionnel, on commence par ce qui ne touche pas au contenu des dossiers.</p></div></div>
+    <div class="pli"><button type="button" aria-expanded="false"><b>Je dois changer de logiciel ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>On part de ce que vous avez déjà : votre numéro, votre agenda, votre boîte mail, votre outil de facturation. Si l’un d’eux ne peut pas être relié, vous le savez avant de signer.</p></div></div>
+    <div class="pli"><button type="button" aria-expanded="false"><b>Combien ça coûte ?</b><span class="croix" aria-hidden="true"></span></button><div class="volet"><p>Ça dépend des tâches et du volume d’appels. Après notre échange, vous recevez un devis qui sépare l’installation de l’abonnement mensuel.</p></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="etapes">
-  <div class="wrap">
-    <h2>On commence par une seule tâche.</h2>
-    <ol>
-      <li><h3>On se parle 20 minutes</h3><p>Vous me racontez vos journées et ce qui déborde. Si mAIte n’a rien à vous apporter, je vous le dis.</p></li>
-      <li><h3>Je branche la première</h3><p>Souvent le téléphone. Je le relie à votre agenda, on écrit ensemble ses réponses et on le teste avec de vrais appels avant de l’ouvrir à vos clients.</p></li>
-      <li><h3>On ajoute la suite</h3><p>Quand la première tourne et que vous lui faites confiance, on passe aux devis, aux relances ou aux papiers, à votre rythme.</p></li>
-    </ol>
+<section class="fin" id="contact"><div class="w fin-g">
+  <div>
+    <h2 data-r>Parlons de ce que vous pourriez déléguer.</h2>
+    <p>Je m’appelle Yanis, c’est moi qui installe mAIte. Laissez-moi un numéro ou une adresse, et on cale 20 minutes.</p>
+    <p>Vous préférez écrire directement ?<br><a class="mail" href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></p>
   </div>
-</section>
+  <form id="form">
+    <label for="nom">Votre nom<input id="nom" autocomplete="name" required></label>
+    <label for="act">Votre métier<input id="act" placeholder="Plombier, avocate, architecte…" required></label>
+    <label for="tel">Téléphone ou email<input id="tel" required></label>
+    <label for="msg">Ce qui vous prend le plus de temps<textarea id="msg" rows="3"></textarea></label>
+    <p class="recap" id="recap" hidden></p>
+    <div class="cta"><button class="btn" type="submit">Préparer mon email</button><button class="lien" type="button" id="copier">Copier le message</button></div>
+    <p class="note" id="etat" role="status">Le bouton ouvre votre messagerie avec le texte déjà rédigé. Rien n’est enregistré sur ce site.</p>
+  </form>
+</div></section>
 
-<section class="faq" id="questions">
-  <div class="wrap faq-g">
-    <h2>Ce qu’on me demande avant de dire oui</h2>
-    <div>
-      <details open><summary>Mes clients sauront qu’ils parlent à une IA ?</summary><p>Oui, mAIte le dit dès sa première phrase. La loi européenne l’impose depuis août 2026, et un client prévenu se vexe moins qu’un client qui le devine.</p></details>
-      <details><summary>Et s’il ne sait pas répondre ?</summary><p>Il prend le message et vous le transmet, ou il vous passe l’appel si c’est urgent. C’est vous qui définissez ce qui est urgent, et à quelles heures on peut vous déranger.</p></details>
-      <details><summary>Est-ce que ça remplace mon expert-comptable ?</summary><p>Non. mAIte rassemble les pièces, les classe et signale celles qui manquent. Les comptes, les déclarations et le conseil fiscal restent chez votre expert-comptable, qui reçoit un dossier déjà trié.</p></details>
-      <details><summary>Où vont les données de mes clients ?</summary><p>Avant l’installation, on liste par écrit les outils utilisés, les informations auxquelles ils ont accès et l’endroit où elles sont stockées. Si vous êtes tenu au secret professionnel, on commence par ce qui ne touche pas au contenu des dossiers.</p></details>
-      <details><summary>Je dois changer de logiciel ?</summary><p>On part de ce que vous avez déjà : votre numéro, votre agenda, votre boîte mail, votre outil de facturation. Si l’un d’eux ne peut pas être relié, vous le savez avant de signer.</p></details>
-      <details><summary>Combien ça coûte ?</summary><p>Ça dépend des tâches et du volume d’appels. Après notre échange, vous recevez un devis qui sépare l’installation de l’abonnement mensuel.</p></details>
-      <details><summary>mAIte, ça se prononce comment ?</summary><p>Comme « mate », le pote en anglais, avec AI au milieu. Si vous dites Maïté, il répond aussi.</p></details>
-    </div>
-  </div>
-</section>
+<footer><div class="w"><a class="logo" href="#haut" aria-label="mAIte, retour en haut">m<b>AI</b>te</a><p>Automatisation par l’IA pour les petites entreprises. Site sans cookie ni traceur.</p><a href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></div></footer>
 
-<section class="contact" id="contact">
-  <div class="wrap contact-g">
-    <div>
-      <h2>Racontez-moi ce qui vous prend vos soirées.</h2>
-      <p>Je m’appelle Yanis, c’est moi qui installe mAIte. Laissez-moi un numéro ou une adresse, et on cale 20 minutes.</p>
-      <p>Vous préférez écrire directement ?<br><a class="mail" href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></p>
-    </div>
-    <form id="form">
-      <label for="nom">Votre nom<input id="nom" autocomplete="name" required></label>
-      <label for="act">Votre métier<input id="act" placeholder="Plombier, avocate, architecte…" required></label>
-      <label for="tel">Téléphone ou email<input id="tel" required></label>
-      <label for="msg">Ce qui déborde en ce moment<textarea id="msg" rows="3"></textarea></label>
-      <p class="recap" id="recap" hidden></p>
-      <div class="cta"><button class="btn" type="submit">Préparer mon email</button><button class="lien" type="button" id="copier">Copier le message</button></div>
-      <p class="petit" id="etat" role="status">Le bouton ouvre votre messagerie avec le texte déjà rédigé. Rien n’est enregistré sur ce site.</p>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap"><a class="logo" href="#haut" aria-label="mAIte, retour en haut">m<b>AI</b>te</a><p>Automatisation par l’IA pour les petites entreprises. Site sans cookie ni traceur.</p><a href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></div>
-</footer>
-<script src="app.js"></script>
+<div class="barre" id="barre" inert><p id="compte" aria-live="polite"></p><a class="btn" href="#contact">Joindre à ma demande</a></div>
+<script src="app.js?v=3"></script>
 </body>
 </html>

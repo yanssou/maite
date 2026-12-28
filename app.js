@@ -2,38 +2,16 @@
 const $ = id => document.getElementById(id);
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMAIL = 'yanis.ikhe@gmail.com';
+const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt) n.textContent = txt; if (cls) n.className = cls; return n; };
 
 /* ---------- Contenu ---------- */
-const HEURES = [7, 9, 11, 13, 16, 19, 22, 3];
-const FICHES = {
-  batiment: {
-    7: ['7 h 10', 'Le négoce de matériaux', 'Plaques livrées à 10 h au lieu de 8 h', 'Client prévenu, planning du jour décalé.'],
-    9: ['9 h 25', 'Mme Ferrand', 'Un devis pour refaire sa salle de bain', 'Visite calée jeudi à 17 h 30. Photos demandées par SMS.'],
-    11: ['11 h 40', 'Vous, depuis le camion', 'Devis dicté : 42 m² de ragréage', 'Mis au propre. Il attend votre feu vert.'],
-    13: ['13 h 05', 'Vous, en photo', 'Ticket de caisse : visserie, disques', 'Classé avec les achats du chantier Bonnet.'],
-    16: ['16 h 30', 'M. Lopes', 'Devis envoyé il y a 10 jours, silence', 'Relancé. Il signe, il veut commencer en mars.'],
-    19: ['19 h 15', 'Chantier Bonnet', 'Terminé et réglé', 'Demande d’avis Google envoyée à la cliente.'],
-    22: ['22 h 05', 'M. Kaci', 'Son chauffe-eau fuit', 'Passage calé demain à 8 h. SMS de confirmation parti.'],
-    3: ['3 h 20', 'Vos factures', 'Trois ont dépassé l’échéance', 'Relances rédigées, à valider avec le café.']
-  },
-  cabinet: {
-    7: ['7 h 40', 'M. Renaud', 'Ne peut plus venir à 9 h', 'Déplacé à mardi 14 h. Le créneau est rouvert.'],
-    9: ['9 h 25', 'Mme Ferrand', 'Premier rendez-vous, demande vos tarifs', 'Tarifs donnés. Elle vient vendredi à 11 h.'],
-    11: ['11 h 15', 'Dossier Marchand', 'Il manque deux pièces', 'Réclamées par email. Rappel prévu jeudi.'],
-    13: ['13 h 00', 'Quatre appels', 'Pendant votre déjeuner', 'Deux rendez-vous pris, deux messages résumés.'],
-    16: ['16 h 45', 'Vous, entre deux portes', 'Compte rendu dicté', 'Mis en forme. À relire avant envoi.'],
-    19: ['19 h 30', 'L’agenda de demain', 'Six rendez-vous à confirmer', 'Cinq confirmés, un déplacé.'],
-    22: ['22 h 10', 'Mme Haddad', 'Un courrier reçu ce soir l’inquiète', 'Rappel noté en tête de votre matinée.'],
-    3: ['3 h 20', 'Vos échéances', 'La TVA tombe la semaine prochaine', 'Factures manquantes listées, rappel posé.']
-  }
-};
 // [catégorie, [[titre, détail, métier facultatif]]]
 const TACHES = [
   ['Téléphone et rendez-vous', [
     ['Répondre aux appels, 24 h/24 et 7 j/7', 'Quand vous avez les mains prises, le dimanche et en août.'],
     ['Fixer, déplacer et confirmer les rendez-vous', 'Directement dans l’agenda que vous utilisez déjà.'],
-    ['Trier les urgences', 'Vous décidez de ce qui mérite de vous réveiller.'],
-    ['Prévenir le client d’un retard', 'Un mot de vous, et il reçoit un message propre.', 'batiment'],
+    ['Trier les urgences', 'Vous fixez les critères, mAIte vous transfère l’appel.'],
+    ['Prévenir le client d’un retard', 'Vous le signalez, il reçoit un message.', 'batiment'],
     ['Réclamer les pièces avant le rendez-vous', 'Le client arrive avec un dossier complet.', 'cabinet']]],
   ['Devis et factures', [
     ['Mettre au propre un devis dicté', 'Vous parlez en sortant de la visite, vous validez le soir.', 'batiment'],
@@ -59,9 +37,9 @@ const TACHES = [
 ];
 const APPELS = {
   batiment: {
-    t: '22 h 05, un chauffe-eau fuit', s: 'Vous avez fini votre journée. Le client, lui, a les pieds dans l’eau.',
+    t: '22 h 05, un chauffe-eau fuit', s: 'Votre journée est finie. Le client a besoin d’une réponse maintenant.',
     d: [['m', 'Bonsoir, Plomberie Morel. Je suis mAIte, l’assistant IA de l’entreprise. Je vous écoute.'],
-      ['c', 'Ah, un robot. Bon. Mon chauffe-eau fuit, y en a partout.'],
+      ['c', 'Bonsoir. Mon chauffe-eau fuit, il y a de l’eau partout.'],
       ['m', 'D’accord. Vous avez pu couper l’arrivée d’eau ?'],
       ['c', 'Oui, c’est fait. Ça goutte encore un peu.'],
       ['m', 'M. Morel peut passer demain à 8 h. Si ça repart cette nuit, rappelez et je vous le passe.'],
@@ -70,7 +48,7 @@ const APPELS = {
     m: 'Ce que vous trouvez à 7 h', r: [['Dans l’agenda', '8 h, M. Kaci, avec l’adresse et le code de l’immeuble.'], ['Dans vos messages', 'Un résumé de l’appel en trois lignes.'], ['Chez le client', 'Un SMS de confirmation, et personne d’autre à appeler.']]
   },
   cabinet: {
-    t: '12 h 40, une lettre recommandée', s: 'Vous êtes à table. La personne au bout du fil tient un courrier qu’elle ne comprend pas.',
+    t: '12 h 40, une lettre recommandée', s: 'Le cabinet est fermé pour le déjeuner. L’appel est pris quand même.',
     d: [['m', 'Bonjour, cabinet Ollivier. Je suis mAIte, l’assistant IA du cabinet. Je vous écoute.'],
       ['c', 'Bonjour, j’ai reçu un recommandé de mon ancien employeur, je voudrais voir maître Ollivier.'],
       ['m', 'Est-ce que le courrier indique une date limite ?'],
@@ -82,122 +60,174 @@ const APPELS = {
   }
 };
 
+
 /* Espaces insécables : « 17 h 30 », « m² », ponctuation double */
-const insec = t => t.replace(/(\d) (?=h\b|m²|jours|minutes|\d)/g, '$1\u00a0').replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0').replace(/ (?=[?:;!])/g, '\u00a0');
+const insec = t => t.replace(/(\d) (?=h\b|j\/|m²|jours|minutes|\d)/g, '$1\u00a0').replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0').replace(/ (?=[?:;!])/g, '\u00a0');
 function insecables(racine) {
   const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) { const n = w.currentNode, t = insec(n.data); if (t !== n.data && n.parentNode.tagName !== 'SCRIPT') n.data = t; }
 }
 
-/* ---------- Le téléphone ---------- */
-const CX = 280, CY = 392, ORB = 130, T = 36;
-const cercle = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const pos = HEURES.map((h, i) => { const a = (-90 + 45 * i) * Math.PI / 180; return [CX + ORB * Math.cos(a), CY + ORB * Math.sin(a)]; });
-$('rouePath').setAttribute('d', cercle(CX, CY, 177) + pos.map(p => cercle(...p, T)).join(''));
-$('roueBord').setAttribute('d', pos.map(p => cercle(...p, T)).join(''));
-const lib = h => h + ' h';
-$('plaque').innerHTML = HEURES.map((h, i) => `<g class="plq" data-h="${h}"><circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="${T + 3}"/><text x="${pos[i][0]}" y="${pos[i][1] + 9}">${lib(h)}</text></g>`).join('');
-$('touches').innerHTML = HEURES.map((h, i) => `<g class="touche" role="button" tabindex="0" data-i="${i}" aria-label="Voir ce que mAIte fait à ${lib(h)}"><circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="${T}"/></g>`).join('');
-
-// Cordon torsadé : une spirale posée sur une courbe
-{
-  const P = [[528, 160], [640, 330], [560, 640], [1300, 600]];
-  let d = '';
-  for (let k = 0; k <= 1100; k++) {
-    const t = k / 1100, u = 1 - t, b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-    const x = P.reduce((s, p, i) => s + p[0] * b[i], 0), y = P.reduce((s, p, i) => s + p[1] * b[i], 0);
-    const w = t * 2 * Math.PI * 52, r = 15 * Math.min(1, t * 25);
-    d += (k ? 'L' : 'M') + (x + r * Math.cos(w)).toFixed(1) + ' ' + (y + r * Math.sin(w)).toFixed(1);
+const RESUMES = ['24 h/24 et 7 j/7', 'Du devis à la relance', 'Le dossier prêt pour l’expert-comptable', 'La paperasse triée', 'Des clients tenus au courant'];
+// Agenda : [jour 0-4, début, durée en heures, titre, détail]. Les lignes posées par mAIte ont en plus [quand, demande].
+const SEMAINES = {
+  batiment: {
+    deja: [[0, 8, 4, 'Chantier Bonnet', '8 h à 12 h'], [1, 11, 5, 'Chantier Bonnet', '11 h à 16 h'], [2, 9, 2, 'Rendez-vous banque', '9 h'], [3, 14, 2, 'Devis Lopes', '14 h'], [4, 8, 4, 'Chantier Marchand', '8 h à 12 h']],
+    mate: [[0, 15, 2, 'Mme Ferrand', '15 h, visite', 'Dimanche, 18 h 40', 'Mme Ferrand veut refaire sa salle de bain'], [2, 14, 2, 'M. Renaud', '14 h, déplacé', 'Lundi, 7 h 10', 'M. Renaud ne peut plus venir ce matin'], [1, 8, 2, 'M. Kaci', '8 h, chauffe-eau', 'Lundi, 22 h 05', 'M. Kaci a une fuite sur son chauffe-eau'], [3, 11, 2, 'Mme Haddad', '11 h, visite', 'Mardi, 12 h 40', 'Mme Haddad demande un devis de peinture'], [4, 16, 1.6, 'Relances', '16 h, à valider', 'Mercredi, 3 h 20', 'Trois factures ont dépassé l’échéance']]
+  },
+  cabinet: {
+    deja: [[0, 9, 3, 'Dossier Marchand', '9 h à 12 h'], [1, 11, 5, 'Dossier Bonnet', '11 h à 16 h'], [2, 9, 2, 'Formation', '9 h'], [3, 14, 2, 'Réunion d’équipe', '14 h'], [4, 8, 4, 'Dossier Marchand', '8 h à 12 h']],
+    mate: [[0, 15, 2, 'Mme Ferrand', '15 h, premier RDV', 'Dimanche, 18 h 40', 'Mme Ferrand cherche un premier rendez-vous'], [2, 14, 2, 'M. Renaud', '14 h, déplacé', 'Lundi, 7 h 40', 'M. Renaud ne peut plus venir ce matin'], [1, 8, 2, 'Mme Haddad', '8 h, à rappeler', 'Lundi, 22 h 10', 'Mme Haddad s’inquiète d’un courrier reçu ce soir'], [3, 11, 2, 'M. Lopes', '11 h, premier RDV', 'Mardi, 12 h 40', 'M. Lopes a reçu une lettre recommandée'], [4, 16, 1.6, 'Point TVA', '16 h, à valider', 'Mercredi, 3 h 20', 'L’échéance de TVA approche']]
   }
-  $('cordA').setAttribute('d', d); $('cordB').setAttribute('d', d);
+};
+
+const etat = { metier: 'batiment', coches: new Set(), ouvert: 0 };
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const DOUX = 'cubic-bezier(.22,.8,.24,1)';
+
+/* ---------- Titre : les mots montent l'un après l'autre ---------- */
+if (!calme) {
+  const mots = $('h1').textContent.split(' ');
+  $('h1').setAttribute('aria-label', $('h1').textContent);
+  $('h1').replaceChildren(...mots.flatMap((m, i) => { const a = el('span', '', 'mot nb'), b = el('span', m); a.ariaHidden = 'true'; b.style.setProperty('--i', i); a.append(b); return [a, ' ']; }));
 }
 
-const etat = { metier: 'batiment', i: 1, coches: new Set() };
-const hero = document.querySelector('.hero');
-
-function fiche() {
-  const h = HEURES[etat.i], f = FICHES[etat.metier][h];
-  ['sH', 'sD', 'sO', 'sF'].forEach((id, k) => $(id).textContent = insec(f[k]));
-  document.querySelectorAll('.plq').forEach(p => p.classList.toggle('on', +p.dataset.h === h));
-  document.querySelectorAll('.touche').forEach((p, k) => p.setAttribute('aria-pressed', k === etat.i));
-  hero.classList.toggle('nuit', h === 22 || h === 3);
+/* ---------- Agenda ---------- */
+let tourAgenda = 0;
+function dire(b, t) { $('fQui').textContent = insec(b); $('fQuoi').textContent = insec(t); }
+function agenda() {
+  const s = SEMAINES[etat.metier], g = $('gr'), jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+  const h = el('div', '', 'h');
+  [8, 10, 12, 14, 16].forEach(x => { const i = el('span', insec(x + ' h')); i.style.top = (x - 8) * 40 + 'px'; h.append(i); });
+  const cols = jours.map((_, i) => el('div', '', i > 2 ? 'x' : ''));
+  const bloc = (r, n) => { const e = el('p', '', n ? 'e n' : 'e'); e.style.top = (r[1] - 8) * 40 + 2 + 'px'; e.style.height = r[2] * 40 - 5 + 'px'; e.append(el('strong', r[3]), insec(r[4])); cols[r[0]].append(e); return e; };
+  s.deja.forEach(r => bloc(r)); s.blocs = s.mate.map(r => bloc(r, 1));
+  g.replaceChildren(el('b'), ...jours.map((j, i) => el('b', j, i > 2 ? 'x' : '')), h, ...cols);
+  bilan();
 }
-
-let jeton = 0;
-async function composer(i) {
-  const moi = ++jeton;
-  etat.i = i;
-  if (calme || !$('roue').animate) return fiche();
-  const a = (67.5 - 22 - (-90 + 45 * i) + 720) % 360 || 360, aller = 260 + a * 1.5;
-  $('roue').getAnimations().forEach(x => x.cancel());
-  const tour = $('roue').animate([
-    { transform: 'rotate(0)', easing: 'ease-in-out' },
-    { transform: `rotate(${a}deg)`, offset: .42, easing: 'linear' },
-    { transform: `rotate(${a}deg)`, offset: .48, easing: 'linear' },
-    { transform: 'rotate(0)' }], { duration: aller * 2.2 });
-  try { await tour.finished; } catch { return; }
-  if (moi !== jeton) return;
-  fiche();
-  $('bouche').setAttribute('d', 'M258 414Q280 408 302 414Q300 448 280 448Q260 448 258 414Z');
-  $('corps').animate([0, -2, 2, -2, 2, -1, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 420 });
-  $('slip').animate([{ transform: 'translateY(-26px) rotate(1deg)' }, { transform: 'rotate(-1.5deg)' }], { duration: 300, easing: 'ease-out' });
-  setTimeout(() => $('bouche').setAttribute('d', 'M250 416Q280 446 310 416'), 900);
+function bilan() { $('arrivee').classList.remove('sonne'); dire('Semaine à jour.', 'Tout a été traité sans vous interrompre.'); }
+async function jouerAgenda() {
+  const moi = ++tourAgenda, s = SEMAINES[etat.metier], fini = () => moi !== tourAgenda;
+  if (calme) return bilan();
+  const visibles = s.mate.map((r, i) => [r, s.blocs[i]]).filter(([, e]) => e.offsetParent);
+  visibles.forEach(([, e]) => { e.getAnimations().forEach(a => a.cancel()); e.classList.add('attend'); });
+  dire('Semaine en cours.', 'mAIte prend les appels.');
+  await attendre(700);
+  for (const [r, e] of visibles) {
+    if (fini()) return;
+    dire(r[5], r[6]); $('arrivee').classList.add('sonne');
+    $('arrivee').animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: DOUX });
+    await attendre(1000);
+    if (fini()) return;
+    $('arrivee').classList.remove('sonne');
+    const a = $('arrivee').getBoundingClientRect(), b = e.getBoundingClientRect();
+    e.classList.remove('attend'); e.style.zIndex = 5;
+    const vol = e.animate([
+      { opacity: 0, transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(.92)` },
+      { opacity: 1, offset: .25 },
+      { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.5,0,.15,1)' });
+    await vol.finished.catch(() => {});
+    e.style.zIndex = '';
+    e.animate([{ boxShadow: '0 0 0 0 #14859088' }, { boxShadow: '0 0 0 12px #14859000' }], { duration: 700, easing: 'ease-out' });
+    await attendre(260);
+  }
+  if (!fini()) { bilan(); $('arrivee').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 }); }
 }
-$('touches').addEventListener('click', e => { const t = e.target.closest('.touche'); if (t) composer(+t.dataset.i); });
-$('touches').addEventListener('keydown', e => { const t = e.target.closest('.touche'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); composer(+t.dataset.i); } });
-if (!calme) hero.addEventListener('pointermove', e => {
-  const r = document.querySelector('.mate').getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * .62, n = Math.hypot(x, y) || 1, k = Math.min(1, n / 160);
-  $('yeux').style.transform = `translate(${x / n * 8 * k}px,${y / n * 7 * k}px)`;
-}, { passive: true });
+$('rejouer').addEventListener('click', jouerAgenda);
 
-/* ---------- Le bon à cocher ---------- */
-const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt) n.textContent = txt; if (cls) n.className = cls; return n; };
-function bon() {
-  $('cats').replaceChildren(...TACHES.map(([nom, liste]) => {
-    const c = el('div', '', 'cat'); c.append(el('h3', nom));
+/* ---------- Volets (services et questions) ---------- */
+function basculer(b, ouvrir) { b.setAttribute('aria-expanded', ouvrir); b.nextElementSibling.inert = !ouvrir; }
+const groupes = (racine, garder) => racine.addEventListener('click', e => {
+  const b = e.target.closest('.pli>button'); if (!b) return;
+  const o = b.getAttribute('aria-expanded') !== 'true';
+  racine.querySelectorAll('.pli>button').forEach(x => { if (x !== b) basculer(x, false); });
+  basculer(b, o); garder?.(o ? [...racine.querySelectorAll('.pli>button')].indexOf(b) : -1);
+});
+groupes($('cats'), i => etat.ouvert = i); groupes($('faq'));
+document.querySelectorAll('#faq .pli>button').forEach((b, i) => basculer(b, i === 0));
+
+function services() {
+  $('cats').replaceChildren(...TACHES.map(([nom, liste], k) => {
+    const c = el('div', '', 'pli'), b = el('button'), v = el('div', '', 'volet'), d = el('div'), g = el('div', '', 'taches');
+    b.type = 'button'; const x = el('span', '', 'croix'); x.ariaHidden = 'true';
+    b.append(el('strong', nom), el('span', RESUMES[k]), x);
     liste.filter(t => !t[2] || t[2] === etat.metier).forEach(([titre, detail]) => {
       const l = el('label', '', 't'), i = el('input'), s = el('span');
       i.type = 'checkbox'; i.value = titre; i.checked = etat.coches.has(titre);
-      s.append(el('b', titre), el('small', detail));
-      l.append(i); l.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 42 40" aria-hidden="true"><path d="M6 22L15 33L37 5"/></svg>'); l.append(s); c.append(l);
+      s.append(el('b', titre), el('small', detail)); l.append(i);
+      l.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8"/></svg>'); l.append(s); g.append(l);
     });
-    return c;
+    d.append(g); v.append(d); c.append(b, v); basculer(b, k === etat.ouvert); return c;
   }));
   compter();
 }
 const visibles = () => [...document.querySelectorAll('.t input:checked')].map(i => i.value);
+let contactVu = false;
 function compter() {
   const v = visibles(), n = v.length;
-  $('compte').textContent = !n ? 'Rien de coché pour l’instant.' : n === 1 ? '1 tâche à déléguer.' : n + ' tâches à déléguer.';
+  document.querySelectorAll('#cats .pli').forEach((p, k) => { const c = p.querySelectorAll('input:checked').length, s = p.querySelector('button>span'); s.textContent = c ? c + (c > 1 ? ' tâches cochées' : ' tâche cochée') : insec(RESUMES[k]); s.classList.toggle('plein', c > 0); });
+  if (n) $('compte').textContent = n + (n > 1 ? ' tâches cochées' : ' tâche cochée');
+  const la = n > 0 && !contactVu; $('barre').classList.toggle('la', la); $('barre').inert = !la;
   $('recap').hidden = !n; $('recap').textContent = 'À déléguer : ' + v.join(', ') + '.';
 }
-$('bon').addEventListener('change', e => { etat.coches[e.target.checked ? 'add' : 'delete'](e.target.value); compter(); });
-$('bon').addEventListener('submit', e => e.preventDefault());
+$('cats').addEventListener('change', e => { etat.coches[e.target.checked ? 'add' : 'delete'](e.target.value); compter(); });
 
-/* ---------- L'appel ---------- */
+/* ---------- L'appel, réplique par réplique ---------- */
+let tourAppel = 0, appelVu = false;
+$('barres').replaceChildren(...Array.from({ length: 64 }, (_, i) => { const b = el('i'); b.style.height = 18 + 78 * Math.abs(Math.sin(i * .9) * Math.cos(i * .37 + 1)) + '%'; b.className = 'lu'; return b; }));
 function appel() {
   const a = APPELS[etat.metier];
+  tourAppel++;
   $('aT').textContent = a.t; $('aS').textContent = a.s; $('aM').textContent = a.m;
-  $('aD').replaceChildren(...a.d.map(([q, txt]) => { const l = el('li', '', q); l.append(el('b', q === 'm' ? 'mAIte' : 'Au téléphone'), txt); return l; }));
-  $('aR').replaceChildren(...a.r.map(([t, d]) => { const l = el('li'); l.append(el('b', t), d); return l; }));
+  $('aD').replaceChildren(...a.d.map(([q, txt]) => { const l = el('li', '', q); l.append(el('b', q === 'm' ? 'mAIte' : 'Au téléphone'), el('span', txt)); return l; }));
+  $('aR').replaceChildren(...a.r.map(([t, d]) => { const l = el('li'), x = el('div'); l.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>'; x.append(el('b', t), d); l.append(x); return l; }));
+  document.querySelectorAll('.barres i').forEach(b => b.classList.add('lu'));
 }
+async function jouerAppel() {
+  const moi = ++tourAppel, l = [...$('aD').children], r = [...$('aR').children], b = [...$('barres').children];
+  if (calme) return;
+  [...l, ...r].forEach(x => x.classList.add('avant')); b.forEach(x => x.classList.remove('lu'));
+  const duree = l.map(x => 500 + x.lastChild.textContent.length * 17), total = duree.reduce((x, y) => x + y);
+  await attendre(400);
+  let passe = 0;
+  for (let i = 0; i < l.length; i++) {
+    if (moi !== tourAppel) return;
+    l[i].classList.remove('avant');
+    const de = Math.round(passe / total * b.length); passe += duree[i]; const a = Math.round(passe / total * b.length);
+    for (let k = de; k < a; k++) { await attendre(duree[i] / (a - de)); if (moi !== tourAppel) return; b[k].classList.add('lu'); }
+  }
+  for (const x of r) { await attendre(380); if (moi !== tourAppel) return; x.classList.remove('avant'); }
+}
+$('reecouter').addEventListener('click', jouerAppel);
 
 /* ---------- Métier : ?pour=cabinet ouvre directement la bonne version ---------- */
 function metier(m) {
-  etat.metier = m; document.body.dataset.metier = m;
-  const rdv = el('span', 'rendez-vous.', 'bloc');
-  $('h1a').replaceChildren(...(m === 'cabinet' ? ['Vous êtes en ', rdv] : ['Vous êtes sur un toit.']));
-  document.querySelector(`[name=metier][value=${m}]`).checked = true;
-  fiche(); bon(); appel(); insecables(document.body);
+  etat.metier = m; document.querySelector(`[name=metier][value=${m}]`).checked = true;
+  tourAgenda++; agenda(); services(); appel(); insecables(document.body);
 }
-document.querySelectorAll('[name=metier]').forEach(r => r.addEventListener('change', () => metier(r.value)));
+document.querySelectorAll('[name=metier]').forEach(r => r.addEventListener('change', () => { metier(r.value); jouerAgenda(); if (appelVu) jouerAppel(); }));
 metier(new URLSearchParams(location.search).get('pour') === 'cabinet' ? 'cabinet' : 'batiment');
+
+/* ---------- Défilement ---------- */
+const vu = (n, f, seuil) => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); f(); } }, { threshold: seuil }); o.observe(n); };
+vu($('ag'), () => { jouerAgenda(); }, .3);
+vu($('aD'), () => { appelVu = true; jouerAppel(); }, .25);
+new IntersectionObserver(es => { contactVu = es[0].isIntersecting; compter(); }, { rootMargin: '0px 0px -15% 0px' }).observe($('contact'));
+if (!calme) document.querySelectorAll('[data-r]').forEach(n => { if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('cache'); vu(n, () => n.classList.remove('cache'), 0); } });
+let prevu = false;
+function defile() {
+  prevu = false; $('tete').classList.toggle('bouge', scrollY > 8);
+  if (calme) return;
+  const r = $('et').getBoundingClientRect();
+  $('et').style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .88 - r.top) / (innerHeight * .5))).toFixed(3));
+}
+addEventListener('scroll', () => { if (!prevu) { prevu = true; requestAnimationFrame(defile); } }, { passive: true }); defile();
 
 /* ---------- Contact ---------- */
 function message() {
   const v = visibles(), m = $('msg').value.trim();
   return ['Bonjour Yanis,', '', `Je suis ${$('nom').value.trim()}, ${$('act').value.trim()}.`, 'Je voudrais réserver 20 minutes pour parler de mAIte.',
-    ...(m ? ['', 'Ce qui déborde : ' + m] : []), ...(v.length ? ['', 'Ce que je voudrais déléguer :', ...v.map(x => '- ' + x)] : []), '', 'Pour me joindre : ' + $('tel').value.trim()].join('\r\n');
+    ...(m ? ['', 'Ce qui me prend le plus de temps : ' + m] : []), ...(v.length ? ['', 'Ce que je voudrais déléguer :', ...v.map(x => '- ' + x)] : []), '', 'Pour me joindre : ' + $('tel').value.trim()].join('\r\n');
 }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
