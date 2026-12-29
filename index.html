@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <noscript><style>.volet{grid-template-rows:1fr!important}</style></noscript>
 </head>
 <body>
@@ -25,7 +25,7 @@
 <header id="tete"><div class="w">
   <a class="logo" href="#haut" aria-label="mAIte, accueil">m<b>AI</b>te</a>
   <nav aria-label="Navigation principale"><a href="#services">Services</a><a href="#appel">Un appel</a><a href="#methode">Méthode</a><a href="#questions">Questions</a></nav>
-  <a class="btn petit-btn" href="#contact">Réserver 20 minutes</a>
+  <a class="btn petit-btn" href="https://cal.com/yanis-ikhenoussene-qovb85/15min" target="_blank" rel="noopener" data-cal>Réserver 15 minutes</a>
 </div></header>
 
 <main id="haut">
@@ -33,7 +33,7 @@
     <h1 id="h1">Vos rendez-vous se prennent sans vous interrompre.</h1>
     <div class="bas">
       <p>mAIte est un assistant IA qui répond au téléphone jour et nuit, remplit votre agenda et prépare vos devis, factures et papiers. Je l’installe et je le règle pour votre entreprise.</p>
-      <div class="cta"><span>Premier échange gratuit</span><a class="btn" href="#contact">Réserver 20 minutes</a></div>
+      <div class="cta"><span>Premier échange gratuit</span><a class="btn" href="https://cal.com/yanis-ikhenoussene-qovb85/15min" target="_blank" rel="noopener" data-cal>Réserver 15 minutes</a></div>
     </div>
   </div>
   <div class="bande"><div class="w">
@@ -69,7 +69,7 @@
 <section id="methode"><div class="w">
   <h2 data-r>On commence par une seule tâche</h2>
   <ol class="et" id="et">
-    <li><h3>On se parle 20 minutes</h3><p>Vous me décrivez vos journées et ce qui vous prend du temps. Si mAIte n’a rien à vous apporter, je vous le dis.</p></li>
+    <li><h3>On se parle 15 minutes</h3><p>Vous me décrivez vos journées et ce qui vous prend du temps. Si mAIte n’a rien à vous apporter, je vous le dis.</p></li>
     <li><h3>Je branche la première</h3><p>Souvent le téléphone. Je le relie à votre agenda, on écrit ensemble ses réponses et on le teste avant de l’ouvrir à vos clients.</p></li>
     <li><h3>On ajoute la suite</h3><p>Quand la première tourne et que vous lui faites confiance, on passe aux devis, aux relances ou aux papiers, à votre rythme.</p></li>
   </ol>
@@ -90,15 +90,17 @@
 <section class="fin" id="contact"><div class="w fin-g">
   <div>
     <h2 data-r>Parlons de ce que vous pourriez déléguer.</h2>
-    <p>Je m’appelle Yanis, c’est moi qui installe mAIte. Laissez-moi un numéro ou une adresse, et on cale 20 minutes.</p>
-    <p>Vous préférez écrire directement ?<br><a class="mail" href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></p>
+    <p>Je m’appelle Yanis, c’est moi qui installe mAIte. Choisissez un créneau de 15 minutes dans mon agenda, c’est gratuit.</p>
+    <p class="recap" id="recap" hidden></p>
+    <a class="btn" href="https://cal.com/yanis-ikhenoussene-qovb85/15min" target="_blank" rel="noopener" data-cal>Choisir un créneau</a>
+    <p>Mon adresse, si vous préférez :<br><a class="mail" href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></p>
   </div>
   <form id="form">
+    <h3>Ou écrivez-moi, je vous rappelle</h3>
     <label for="nom">Votre nom<input id="nom" autocomplete="name" required></label>
     <label for="act">Votre métier<input id="act" placeholder="Plombier, avocate, architecte…" required></label>
     <label for="tel">Téléphone ou email<input id="tel" required></label>
     <label for="msg">Ce qui vous prend le plus de temps<textarea id="msg" rows="3"></textarea></label>
-    <p class="recap" id="recap" hidden></p>
     <div class="cta"><button class="btn" type="submit">Préparer mon email</button><button class="lien" type="button" id="copier">Copier le message</button></div>
     <p class="note" id="etat" role="status">Le bouton ouvre votre messagerie avec le texte déjà rédigé. Rien n’est enregistré sur ce site.</p>
   </form>
@@ -107,6 +109,6 @@
 <footer><div class="w"><a class="logo" href="#haut" aria-label="mAIte, retour en haut">m<b>AI</b>te</a><p>Yanis Ikhenoussene, automatisation par l’IA pour les petites entreprises.</p><a href="mentions-legales.html">Mentions légales</a><a href="mailto:yanis.ikhe@gmail.com">yanis.ikhe@gmail.com</a></div></footer>
 
 <div class="barre" id="barre" inert><p id="compte" aria-live="polite"></p><a class="btn" href="#contact">Joindre à ma demande</a></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

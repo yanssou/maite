@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMAIL = 'yanis.ikhe@gmail.com';
+const CAL = 'https://cal.com/yanis-ikhenoussene-qovb85/15min';
 const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt) n.textContent = txt; if (cls) n.className = cls; return n; };
 
 /* ---------- Contenu ---------- */
@@ -152,6 +153,8 @@ function compter() {
   document.querySelectorAll('#cats .pli').forEach((p, k) => { const c = p.querySelectorAll('input:checked').length, s = p.querySelector('button>span'); s.textContent = c ? c + (c > 1 ? ' tâches cochées' : ' tâche cochée') : insec(RESUMES[k]); s.classList.toggle('plein', c > 0); });
   if (n) $('compte').textContent = n + (n > 1 ? ' tâches cochées' : ' tâche cochée');
   const la = n > 0 && !contactVu; $('barre').classList.toggle('la', la); $('barre').inert = !la;
+  // Les tâches cochées sont recopiées dans les notes de la réservation
+  document.querySelectorAll('[data-cal]').forEach(a => a.href = CAL + (n ? '?notes=' + encodeURIComponent('À déléguer : ' + v.join(', ') + '.') : ''));
   $('recap').hidden = !n; $('recap').textContent = 'À déléguer : ' + v.join(', ') + '.';
 }
 $('cats').addEventListener('change', compter);
@@ -204,12 +207,12 @@ addEventListener('scroll', () => { if (!prevu) { prevu = true; requestAnimationF
 /* ---------- Contact ---------- */
 function message() {
   const v = visibles(), m = $('msg').value.trim();
-  return ['Bonjour Yanis,', '', `Je suis ${$('nom').value.trim()}, ${$('act').value.trim()}.`, 'Je voudrais réserver 20 minutes pour parler de mAIte.',
+  return ['Bonjour Yanis,', '', `Je suis ${$('nom').value.trim()}, ${$('act').value.trim()}.`, 'Je voudrais échanger 15 minutes au sujet de mAIte.',
     ...(m ? ['', 'Ce qui me prend le plus de temps : ' + m] : []), ...(v.length ? ['', 'Ce que je voudrais déléguer :', ...v.map(x => '- ' + x)] : []), '', 'Pour me joindre : ' + $('tel').value.trim()].join('\r\n');
 }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('mAIte : 20 minutes pour en parler')}&body=${encodeURIComponent(message())}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('mAIte : 15 minutes pour en parler')}&body=${encodeURIComponent(message())}`;
   $('etat').textContent = 'Votre messagerie s’ouvre, il reste à appuyer sur Envoyer. Rien ne s’ouvre ? Copiez le message et envoyez-le à ' + EMAIL + '.';
 });
 $('copier').addEventListener('click', async () => {
